@@ -1,0 +1,3569 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abduro Husen — Statistics, Data Science & AI Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            colors: {
+              obsidian: "#07090f",
+              midnight: "#0b0f19",
+              glass: "rgba(17, 24, 39, 0.55)",
+            },
+            animation: {
+              "float-slow": "float 9s ease-in-out infinite",
+              "float-delayed": "float 11s ease-in-out 3s infinite",
+              "pulse-glow": "pulseGlow 5s ease-in-out infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px) scale(1)" },
+                "50%": { transform: "translateY(-18px) scale(1.03)" },
+              },
+              pulseGlow: {
+                "0%, 100%": { opacity: "0.45" },
+                "50%": { opacity: "0.8" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background-color: #07090f;
+        color: #f1f5f9;
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+
+      .bg-grid-pattern {
+        background-size: 44px 44px;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          );
+      }
+
+      .glass-card {
+        background: rgba(15, 22, 38, 0.58);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow:
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+          0 12px 35px -10px rgba(0, 0, 0, 0.65);
+        transition:
+          transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      .glass-card:hover {
+        border-color: rgba(99, 102, 241, 0.38);
+        box-shadow:
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+          0 20px 45px -12px rgba(79, 70, 229, 0.22);
+      }
+
+      .glass-nav {
+        background: rgba(7, 9, 15, 0.72);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .glass-input {
+        background: rgba(10, 15, 28, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #f8fafc;
+        transition: all 0.2s ease;
+      }
+
+      .glass-input:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .text-gradient {
+        background: linear-gradient(
+          135deg,
+          #ffffff 10%,
+          #a5b4fc 50%,
+          #38bdf8 95%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .text-gradient-accent {
+        background: linear-gradient(
+          135deg,
+          #818cf8 0%,
+          #38bdf8 50%,
+          #c084fc 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #07090f;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 999px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #4f46e5;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.65s ease-out,
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+
+        #cv-printable-area,
+        #cv-printable-area * {
+          visibility: visible;
+        }
+
+        #cv-printable-area {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          background: white !important;
+          color: black !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-grid-pattern antialiased selection:bg-indigo-500/30 selection:text-indigo-200"
+  >
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+      <div
+        class="absolute -top-32 -left-24 w-[28rem] h-[28rem] sm:w-[38rem] sm:h-[38rem] rounded-full bg-indigo-600/20 blur-[130px] animate-float-slow"
+      ></div>
+      <div
+        class="absolute top-[35%] -right-32 w-[26rem] h-[26rem] sm:w-[36rem] sm:h-[36rem] rounded-full bg-cyan-500/15 blur-[135px] animate-float-delayed"
+      ></div>
+      <div
+        class="absolute -bottom-36 left-[20%] w-[28rem] h-[28rem] sm:w-[40rem] sm:h-[40rem] rounded-full bg-violet-600/15 blur-[140px] animate-pulse-glow"
+      ></div>
+    </div>
+
+    <div
+      id="toast-container"
+      class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full px-4 sm:px-0 pointer-events-none"
+    ></div>
+
+    <div id="public-site-wrapper">
+      <header class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16 sm:h-20">
+            <a href="#home" class="flex items-center gap-3 group">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-sky-500 to-violet-600 p-[1px] shadow-lg shadow-indigo-500/25"
+              >
+                <div
+                  class="w-full h-full bg-obsidian/90 rounded-[11px] flex items-center justify-center font-display font-extrabold text-base tracking-tight text-white group-hover:bg-transparent transition-colors"
+                >
+                  AH<span class="text-sky-400 group-hover:text-white">.</span>
+                </div>
+              </div>
+              <div class="flex flex-col">
+                <span
+                  id="nav-brand-name"
+                  class="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-none"
+                  >Abduro Husen</span
+                >
+                <span
+                  class="font-mono text-[10px] text-slate-400 tracking-wider uppercase mt-1"
+                  >Stats • Data • AI</span
+                >
+              </div>
+            </a>
+
+            <nav
+              class="hidden lg:flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full px-2 py-1.5"
+            >
+              <a
+                href="#about"
+                class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition"
+                >About</a
+              >
+              <a
+                href="#skills"
+                class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition"
+                >Skills</a
+              >
+              <a
+                href="#services"
+                class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition"
+                >Services</a
+              >
+              <a
+                href="#projects"
+                class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition"
+                >Projects</a
+              >
+              <a
+                href="#achievements"
+                class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition"
+                >Certificates</a
+              >
+              <a
+                href="#reviews"
+                class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition"
+                >Reviews</a
+              >
+              <a
+                href="#contact"
+                class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition"
+                >Contact</a
+              >
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+              <button
+                onclick="openCVModal()"
+                class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition"
+              >
+                <i data-lucide="file-text" class="w-4 h-4 text-sky-400"></i>
+                <span>Resume</span>
+              </button>
+
+              <a
+                href="#contact"
+                class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 transition active:scale-95"
+              >
+                <span>Hire Me</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+
+              <button
+                id="mobile-menu-btn"
+                aria-label="Toggle Menu"
+                class="lg:hidden p-2.5 rounded-xl bg-white/[0.05] border border-white/[0.08] text-slate-200 hover:bg-white/[0.1]"
+              >
+                <i data-lucide="menu" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="mobile-menu"
+          class="hidden lg:hidden border-t border-white/[0.08] bg-obsidian/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-1.5"
+        >
+          <a
+            href="#about"
+            class="mobile-nav-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/[0.06] hover:text-white font-medium"
+            >About & Education</a
+          >
+          <a
+            href="#skills"
+            class="mobile-nav-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/[0.06] hover:text-white font-medium"
+            >Technical Skills</a
+          >
+          <a
+            href="#services"
+            class="mobile-nav-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/[0.06] hover:text-white font-medium"
+            >Services</a
+          >
+          <a
+            href="#projects"
+            class="mobile-nav-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/[0.06] hover:text-white font-medium"
+            >Projects & Portfolio</a
+          >
+          <a
+            href="#achievements"
+            class="mobile-nav-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/[0.06] hover:text-white font-medium"
+            >Certificates & Achievements</a
+          >
+          <a
+            href="#reviews"
+            class="mobile-nav-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/[0.06] hover:text-white font-medium"
+            >Client Reviews</a
+          >
+          <a
+            href="#contact"
+            class="mobile-nav-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/[0.06] hover:text-white font-medium"
+            >Contact</a
+          >
+          <div class="pt-3 flex gap-2">
+            <a
+              href="#contact"
+              class="mobile-nav-link flex-1 text-center py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-semibold text-sm"
+              >Hire Me</a
+            >
+            <button
+              onclick="openCVModal()"
+              class="px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.1] text-slate-200 text-sm font-medium"
+            >
+              Resume
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="portfolio-main" class="relative z-10">
+        <section
+          id="home"
+          class="pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+        >
+          <div
+            class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center"
+          >
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div
+                class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-medium"
+              >
+                <span class="relative flex h-2.5 w-2.5">
+                  <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                  ></span>
+                  <span
+                    class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"
+                  ></span>
+                </span>
+                <span id="hero-status-text"
+                  >Available for Freelance & Research Collaborations</span
+                >
+              </div>
+
+              <div class="space-y-3">
+                <p
+                  class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-sky-400"
+                >
+                  Hello, World — I am
+                </p>
+                <h1
+                  id="hero-name"
+                  class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-gradient leading-[1.1]"
+                >
+                  Abduro Husen
+                </h1>
+                <h2
+                  id="hero-headline"
+                  class="font-display font-semibold text-xl sm:text-2xl lg:text-3xl text-slate-200 leading-snug"
+                >
+                  Statistics Student,
+                  <span class="text-gradient-accent">Data Scientist</span> & AI
+                  Developer
+                </h2>
+              </div>
+
+              <div
+                class="flex items-center justify-center lg:justify-start gap-2 font-mono text-xs sm:text-sm text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 rounded-xl px-4 py-2.5 w-fit mx-auto lg:mx-0"
+              >
+                <i
+                  data-lucide="terminal"
+                  class="w-4 h-4 text-sky-400 shrink-0"
+                ></i>
+                <span>Specializing in:</span>
+                <span id="typewriter-role" class="font-semibold text-white"
+                  >Statistical Modeling</span
+                >
+                <span class="animate-pulse text-sky-400">|</span>
+              </div>
+
+              <p
+                id="hero-bio"
+                class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0"
+              >
+                Bridging rigorous mathematical statistics with modern artificial
+                intelligence and software engineering. I transform complex
+                datasets into actionable insights, predictive models, and
+                intelligent digital products.
+              </p>
+
+              <div
+                class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2"
+              >
+                <a
+                  href="#projects"
+                  class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-semibold text-sm sm:text-base shadow-xl shadow-indigo-600/25 flex items-center gap-2 transition transform hover:-translate-y-0.5"
+                >
+                  <span>Explore Projects</span>
+                  <i data-lucide="layers" class="w-4 h-4"></i>
+                </a>
+                <a
+                  href="#contact"
+                  class="px-6 py-3.5 rounded-xl glass-card hover:bg-white/[0.08] text-white font-semibold text-sm sm:text-base flex items-center gap-2 transition transform hover:-translate-y-0.5"
+                >
+                  <span>Get in Touch</span>
+                  <i data-lucide="send" class="w-4 h-4 text-sky-400"></i>
+                </a>
+                <button
+                  onclick="openCVModal()"
+                  class="px-5 py-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.1] text-slate-300 hover:text-white font-medium text-sm sm:text-base flex items-center gap-2 transition"
+                >
+                  <i
+                    data-lucide="file-text"
+                    class="w-4 h-4 text-indigo-400"
+                  ></i>
+                  <span>View CV</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-[360px] sm:max-w-[400px]">
+                <div
+                  class="absolute -inset-1.5 rounded-[2rem] bg-gradient-to-tr from-indigo-500 via-sky-400 to-violet-600 opacity-45 blur-xl animate-pulse-glow"
+                ></div>
+
+                <div
+                  class="relative glass-card rounded-[2rem] p-5 sm:p-6 border border-white/15"
+                >
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-rose-500/80"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-amber-400/80"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"
+                      ></span>
+                    </div>
+                    <span
+                      class="font-mono text-[11px] text-slate-400 bg-white/[0.05] px-2.5 py-0.5 rounded-full border border-white/[0.06]"
+                    >
+                      Abduro_profile.py
+                    </span>
+                  </div>
+
+                  <div
+                    class="relative aspect-square rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900 via-indigo-950/60 to-obsidian border border-white/10 flex items-center justify-center group"
+                  >
+                    <img
+                      id="hero-profile-img"
+                      src=""
+                      alt="Abduro Husen"
+                      class="hidden w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+
+                    <div
+                      id="hero-default-avatar"
+                      class="w-full h-full relative flex items-center justify-center"
+                    >
+                      <svg
+                        viewBox="0 0 400 400"
+                        class="w-full h-full"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <defs>
+                          <radialGradient id="bgGlow" cx="50%" cy="35%" r="60%">
+                            <stop
+                              offset="0%"
+                              stop-color="#4f46e5"
+                              stop-opacity="0.45"
+                            />
+                            <stop
+                              offset="55%"
+                              stop-color="#0ea5e9"
+                              stop-opacity="0.15"
+                            />
+                            <stop
+                              offset="100%"
+                              stop-color="#07090f"
+                              stop-opacity="0.95"
+                            />
+                          </radialGradient>
+                          <linearGradient
+                            id="suitGrad"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="100%"
+                          >
+                            <stop offset="0%" stop-color="#1e293b" />
+                            <stop offset="100%" stop-color="#0f172a" />
+                          </linearGradient>
+                          <linearGradient
+                            id="accentLine"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="0%"
+                          >
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#38bdf8" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="400" height="400" fill="url(#bgGlow)" />
+                        <circle
+                          cx="200"
+                          cy="185"
+                          r="145"
+                          fill="none"
+                          stroke="rgba(255,255,255,0.06)"
+                          stroke-width="1"
+                          stroke-dasharray="6 6"
+                        />
+                        <circle
+                          cx="200"
+                          cy="185"
+                          r="112"
+                          fill="none"
+                          stroke="rgba(56,189,248,0.16)"
+                          stroke-width="1"
+                        />
+                        <path
+                          d="M 35 260 Q 110 255 150 170 T 250 170 T 365 260"
+                          fill="none"
+                          stroke="url(#accentLine)"
+                          stroke-width="2"
+                          opacity="0.45"
+                        />
+                        <path
+                          d="M 85 400 C 90 315, 135 288, 200 288 C 265 288, 310 315, 315 400 Z"
+                          fill="url(#suitGrad)"
+                          stroke="rgba(255,255,255,0.14)"
+                          stroke-width="1.5"
+                        />
+                        <path
+                          d="M 168 290 L 200 355 L 232 290 Z"
+                          fill="#0f172a"
+                        />
+                        <path
+                          d="M 178 292 L 200 338 L 222 292"
+                          fill="none"
+                          stroke="#38bdf8"
+                          stroke-width="2"
+                        />
+                        <rect
+                          x="180"
+                          y="238"
+                          width="40"
+                          height="58"
+                          rx="18"
+                          fill="#8d5b4c"
+                        />
+                        <rect
+                          x="148"
+                          y="128"
+                          width="104"
+                          height="126"
+                          rx="48"
+                          fill="#9c6654"
+                        />
+                        <path
+                          d="M 146 172 C 144 122, 172 104, 202 104 C 234 104, 256 124, 254 172 C 248 144, 232 134, 200 134 C 168 134, 152 144, 146 172 Z"
+                          fill="#0f172a"
+                        />
+                        <rect
+                          x="158"
+                          y="172"
+                          width="35"
+                          height="22"
+                          rx="6"
+                          fill="rgba(56,189,248,0.12)"
+                          stroke="#38bdf8"
+                          stroke-width="2.2"
+                        />
+                        <rect
+                          x="207"
+                          y="172"
+                          width="35"
+                          height="22"
+                          rx="6"
+                          fill="rgba(56,189,248,0.12)"
+                          stroke="#38bdf8"
+                          stroke-width="2.2"
+                        />
+                        <line
+                          x1="193"
+                          y1="181"
+                          x2="207"
+                          y2="181"
+                          stroke="#38bdf8"
+                          stroke-width="2.2"
+                        />
+                        <circle cx="175" cy="183" r="3.2" fill="#f8fafc" />
+                        <circle cx="224" cy="183" r="3.2" fill="#f8fafc" />
+                        <path
+                          d="M 184 218 Q 200 229 216 218"
+                          fill="none"
+                          stroke="#f8fafc"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                        />
+                        <g transform="translate(34, 52)">
+                          <rect
+                            width="78"
+                            height="26"
+                            rx="8"
+                            fill="rgba(15,23,42,0.85)"
+                            stroke="rgba(99,102,241,0.5)"
+                          />
+                          <text
+                            x="12"
+                            y="17"
+                            fill="#a5b4fc"
+                            font-family="monospace"
+                            font-size="11"
+                            font-weight="bold"
+                          >
+                            P(A|B)
+                          </text>
+                        </g>
+                        <g transform="translate(284, 74)">
+                          <rect
+                            width="84"
+                            height="26"
+                            rx="8"
+                            fill="rgba(15,23,42,0.85)"
+                            stroke="rgba(56,189,248,0.5)"
+                          />
+                          <text
+                            x="12"
+                            y="17"
+                            fill="#7dd3fc"
+                            font-family="monospace"
+                            font-size="11"
+                            font-weight="bold"
+                          >
+                            AI / ML
+                          </text>
+                        </g>
+                      </svg>
+                    </div>
+
+                    <div
+                      class="absolute bottom-3 inset-x-3 glass-card rounded-xl px-3.5 py-2.5 flex items-center justify-between"
+                    >
+                      <div>
+                        <p class="text-xs font-semibold text-white">
+                          B.Sc. Statistics & CS
+                        </p>
+                        <p
+                          id="hero-location-tag"
+                          class="text-[11px] text-slate-400 flex items-center gap-1"
+                        >
+                          <i
+                            data-lucide="map-pin"
+                            class="w-3 h-3 text-sky-400"
+                          ></i>
+                          Nekemte, Ethiopia
+                        </p>
+                      </div>
+                      <span
+                        class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/30 font-mono text-[11px] text-indigo-300 font-semibold"
+                      >
+                        Data & AI
+                      </span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="mt-4 pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs font-mono text-slate-400"
+                  >
+                    <span class="flex items-center gap-1.5"
+                      ><span class="w-2 h-2 rounded-full bg-sky-400"></span> R •
+                      Python • SQL • JS</span
+                    >
+                    <span class="text-indigo-400">Portfolio</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="mt-14 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal"
+          >
+            <div
+              class="glass-card rounded-2xl p-5 sm:p-6 flex items-center gap-4"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400 shrink-0"
+              >
+                <i data-lucide="folder-git-2" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p
+                  id="metric-projects"
+                  class="font-display font-extrabold text-2xl sm:text-3xl text-white"
+                >
+                  12+
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400">Projects Built</p>
+              </div>
+            </div>
+
+            <div
+              class="glass-card rounded-2xl p-5 sm:p-6 flex items-center gap-4"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-400 shrink-0"
+              >
+                <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p
+                  id="metric-models"
+                  class="font-display font-extrabold text-2xl sm:text-3xl text-white"
+                >
+                  25+
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400">
+                  Statistical Models
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="glass-card rounded-2xl p-5 sm:p-6 flex items-center gap-4"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0"
+              >
+                <i data-lucide="star" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p
+                  id="metric-rating"
+                  class="font-display font-extrabold text-2xl sm:text-3xl text-white"
+                >
+                  5.0★
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400">Client Rating</p>
+              </div>
+            </div>
+
+            <div
+              class="glass-card rounded-2xl p-5 sm:p-6 flex items-center gap-4"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-400 shrink-0"
+              >
+                <i data-lucide="cpu" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p
+                  id="metric-certs"
+                  class="font-display font-extrabold text-2xl sm:text-3xl text-white"
+                >
+                  8+
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400">Certifications</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="about"
+          class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal"
+        >
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4"
+          >
+            <div>
+              <span
+                class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400"
+                >01 // Identity & Foundation</span
+              >
+              <h2
+                class="font-display font-bold text-3xl sm:text-4xl text-white mt-2"
+              >
+                About Me & Education
+              </h2>
+            </div>
+            <p class="text-slate-400 text-sm sm:text-base max-w-md">
+              Combining theoretical statistical rigor with modern computational
+              intelligence.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div
+              class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400"
+                >
+                  <i data-lucide="user-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white">
+                  Who I Am
+                </h3>
+              </div>
+
+              <div
+                id="about-detailed-bio"
+                class="space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base"
+              ></div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+                <div
+                  class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06]"
+                >
+                  <i data-lucide="sigma" class="w-5 h-5 text-sky-400 mb-2"></i>
+                  <h4 class="font-semibold text-white text-sm">
+                    Quantitative Rigor
+                  </h4>
+                  <p class="text-xs text-slate-400 mt-1">
+                    Inference, Bayesian logic, regression & multivariate
+                    analysis.
+                  </p>
+                </div>
+                <div
+                  class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06]"
+                >
+                  <i
+                    data-lucide="brain-circuit"
+                    class="w-5 h-5 text-indigo-400 mb-2"
+                  ></i>
+                  <h4 class="font-semibold text-white text-sm">
+                    AI & ML Systems
+                  </h4>
+                  <p class="text-xs text-slate-400 mt-1">
+                    Predictive pipelines, computer vision & neural
+                    architectures.
+                  </p>
+                </div>
+                <div
+                  class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06]"
+                >
+                  <i
+                    data-lucide="code-2"
+                    class="w-5 h-5 text-violet-400 mb-2"
+                  ></i>
+                  <h4 class="font-semibold text-white text-sm">
+                    Full-Stack Craft
+                  </h4>
+                  <p class="text-xs text-slate-400 mt-1">
+                    Interactive dashboards, clean UI & scalable codebases.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center gap-3 mb-6">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-sky-400"
+                  >
+                    <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white">
+                    Academic Background
+                  </h3>
+                </div>
+
+                <div
+                  class="relative pl-6 border-l border-indigo-500/35 space-y-7"
+                >
+                  <div class="relative">
+                    <span
+                      class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-sky-400 ring-4 ring-sky-400/20"
+                    ></span>
+                    <span
+                      class="font-mono text-xs text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-full"
+                      >2025 — Present</span
+                    >
+                    <h4
+                      id="edu-degree"
+                      class="font-display font-bold text-base sm:text-lg text-white mt-2"
+                    >
+                      B.Sc. in Statistics
+                    </h4>
+                    <p
+                      id="edu-school"
+                      class="text-sm text-indigo-300 font-medium"
+                    >
+                      University Department of Statistical and computer Sciences
+                    </p>
+                    <p
+                      class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed"
+                    >
+                      Specializing in Probability Theory, Mathematical
+                      Statistics, Linear Models, Time-Series Econometrics,
+                      Design of Experiments, and Statistical Computing with R &
+                      Python.
+                    </p>
+                  </div>
+
+                  <div class="relative">
+                    <span
+                      class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20"
+                    ></span>
+                    <span
+                      class="font-mono text-xs text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-0.5 rounded-full"
+                      >Specialization Track</span
+                    >
+                    <h4
+                      class="font-display font-bold text-base sm:text-lg text-white mt-2"
+                    >
+                      Computer Science & AI Engineering
+                    </h4>
+                    <p class="text-sm text-slate-300 font-medium">
+                      Independent & University Computing Labs
+                    </p>
+                    <p
+                      class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed"
+                    >
+                      Data Structures & Algorithms, Linear Algebra,
+                      Multivariable Calculus, Machine Learning, Deep Learning,
+                      Database Systems (SQL), and Modern Web Technologies.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="mt-6 pt-5 border-t border-white/[0.08] flex items-center justify-between text-xs text-slate-400"
+              >
+                <span>Open to Research Internships</span>
+                <span
+                  class="text-emerald-400 font-mono flex items-center gap-1"
+                >
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  Active Student
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="skills"
+          class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal"
+        >
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4"
+          >
+            <div>
+              <span
+                class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400"
+                >02 // Capabilities & Stack</span
+              >
+              <h2
+                class="font-display font-bold text-3xl sm:text-4xl text-white mt-2"
+              >
+                Technical & Professional Skills
+              </h2>
+            </div>
+            <p class="text-slate-400 text-sm sm:text-base max-w-md">
+              A multidisciplinary toolkit spanning statistical modeling,
+              artificial intelligence, and full-stack development.
+            </p>
+          </div>
+
+          <div
+            id="skills-grid"
+            class="grid grid-cols-1 md:grid-cols-2 gap-6"
+          ></div>
+        </section>
+
+        <section
+          id="services"
+          class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal"
+        >
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4"
+          >
+            <div>
+              <span
+                class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400"
+                >03 // Solutions & Value</span
+              >
+              <h2
+                class="font-display font-bold text-3xl sm:text-4xl text-white mt-2"
+              >
+                Services I Offer
+              </h2>
+            </div>
+            <p class="text-slate-400 text-sm sm:text-base max-w-md">
+              Tailored analytical, AI, and web engineering solutions for
+              researchers, startups, and businesses.
+            </p>
+          </div>
+
+          <div
+            id="services-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          ></div>
+        </section>
+
+        <section
+          id="projects"
+          class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal"
+        >
+          <div
+            class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6"
+          >
+            <div>
+              <span
+                class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400"
+                >04 // Selected Works</span
+              >
+              <h2
+                class="font-display font-bold text-3xl sm:text-4xl text-white mt-2"
+              >
+                Projects & Portfolio
+              </h2>
+            </div>
+
+            <div
+              id="project-filters"
+              class="flex flex-wrap gap-2 bg-white/[0.03] border border-white/[0.08] p-1.5 rounded-2xl w-fit"
+            >
+              <button
+                data-filter="All"
+                class="project-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-md transition"
+              >
+                All
+              </button>
+              <button
+                data-filter="Data Science & AI"
+                class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition"
+              >
+                Data Science & AI
+              </button>
+              <button
+                data-filter="Statistics"
+                class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition"
+              >
+                Statistics
+              </button>
+              <button
+                data-filter="Web Dev"
+                class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition"
+              >
+                Web Dev
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="projects-grid"
+            class="grid grid-cols-1 md:grid-cols-2 gap-7"
+          ></div>
+        </section>
+
+        <section
+          id="achievements"
+          class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal"
+        >
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4"
+          >
+            <div>
+              <span
+                class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400"
+                >05 // Credentials & Milestones</span
+              >
+              <h2
+                class="font-display font-bold text-3xl sm:text-4xl text-white mt-2"
+              >
+                Certificates & Achievements
+              </h2>
+            </div>
+            <p class="text-slate-400 text-sm sm:text-base max-w-md">
+              Verified certifications, academic distinctions, and hands-on
+              computational milestones.
+            </p>
+          </div>
+
+          <div
+            id="achievements-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          ></div>
+        </section>
+
+        <section
+          id="reviews"
+          class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal"
+        >
+          <div
+            class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6"
+          >
+            <div>
+              <span
+                class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400"
+                >06 // Social Proof</span
+              >
+              <h2
+                class="font-display font-bold text-3xl sm:text-4xl text-white mt-2"
+              >
+                Client Ratings & Reviews
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <div
+                class="glass-card rounded-2xl px-4 py-2.5 flex items-center gap-3"
+              >
+                <div class="flex items-center text-amber-400">
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                </div>
+                <span
+                  id="avg-rating-display"
+                  class="font-display font-bold text-white text-sm"
+                  >5.0 / 5.0</span
+                >
+                <span id="review-count-display" class="text-xs text-slate-400"
+                  >(3 Verified)</span
+                >
+              </div>
+
+              <button
+                onclick="openReviewModal()"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 text-indigo-300 hover:text-white text-sm font-semibold flex items-center gap-2 transition"
+              >
+                <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                <span>Leave a Review</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="reviews-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          ></div>
+        </section>
+
+        <section
+          id="contact"
+          class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal"
+        >
+          <div
+            class="glass-card rounded-[2rem] p-6 sm:p-10 lg:p-12 border border-white/10 relative overflow-hidden"
+          >
+            <div
+              class="absolute -top-24 -right-24 w-72 h-72 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"
+            ></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 relative z-10">
+              <div class="lg:col-span-5 space-y-6">
+                <div>
+                  <span
+                    class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400"
+                    >07 // Let's Collaborate</span
+                  >
+                  <h2
+                    class="font-display font-bold text-3xl sm:text-4xl text-white mt-2"
+                  >
+                    Start a Conversation
+                  </h2>
+                  <p
+                    class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed"
+                  >
+                    Have a dataset that needs statistical modeling, an AI
+                    prototype idea, a research project, or a modern website to
+                    build? Send a message directly to my dashboard.
+                  </p>
+                </div>
+
+                <div class="space-y-3.5">
+                  <div
+                    class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07] flex items-center gap-4"
+                  >
+                    <div
+                      class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0"
+                    >
+                      <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-xs text-slate-400">Email Address</p>
+                      <p
+                        id="contact-email-display"
+                        class="text-sm font-medium text-white truncate"
+                      >
+                        abduro.husen@gmail.com
+                      </p>
+                    </div>
+                    <button
+                      onclick="copyEmail()"
+                      title="Copy Email"
+                      class="p-2 rounded-lg hover:bg-white/[0.08] text-slate-400 hover:text-white transition"
+                    >
+                      <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+
+                  <div
+                    class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07] flex items-center gap-4"
+                  >
+                    <div
+                      class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0"
+                    >
+                      <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-400">Location & Timezone</p>
+                      <p
+                        id="contact-location-display"
+                        class="text-sm font-medium text-white"
+                      >
+                        Nekemte, Oromia, Ethiopia (EAT / UTC+3) • Remote
+                        Worldwide
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <p
+                    class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3"
+                  >
+                    Connect Professionally
+                  </p>
+                  <div
+                    id="social-links-container"
+                    class="flex flex-wrap gap-2.5"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7">
+                <form
+                  id="contact-form"
+                  class="space-y-4 bg-obsidian/50 border border-white/[0.08] rounded-2xl p-6 sm:p-8"
+                >
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        class="block text-xs font-medium text-slate-300 mb-1.5"
+                        >Your Full Name *</label
+                      >
+                      <input
+                        type="text"
+                        id="contact-name"
+                        required
+                        placeholder="e.g. Dr. Sarah Bekele"
+                        class="glass-input w-full rounded-xl px-4 py-3 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        class="block text-xs font-medium text-slate-300 mb-1.5"
+                        >Email Address *</label
+                      >
+                      <input
+                        type="email"
+                        id="contact-email"
+                        required
+                        placeholder="you@organization.com"
+                        class="glass-input w-full rounded-xl px-4 py-3 text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        class="block text-xs font-medium text-slate-300 mb-1.5"
+                        >Service / Inquiry Type</label
+                      >
+                      <select
+                        id="contact-service"
+                        class="glass-input w-full rounded-xl px-4 py-3 text-sm"
+                      >
+                        <option value="Statistical Analysis & Research">
+                          Statistical Analysis & Research
+                        </option>
+                        <option value="Data Science & Visualization">
+                          Data Science & Visualization
+                        </option>
+                        <option value="Machine Learning & AI Model">
+                          Machine Learning & AI Model
+                        </option>
+                        <option value="Web Development & UI">
+                          Web Development & UI
+                        </option>
+                        <option value="Job / Internship Opportunity">
+                          Job / Internship Opportunity
+                        </option>
+                        <option value="General Collaboration">
+                          General Collaboration
+                        </option>
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        class="block text-xs font-medium text-slate-300 mb-1.5"
+                        >Estimated Timeline / Budget</label
+                      >
+                      <input
+                        type="text"
+                        id="contact-budget"
+                        placeholder="e.g. 2 weeks / Flexible"
+                        class="glass-input w-full rounded-xl px-4 py-3 text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      class="block text-xs font-medium text-slate-300 mb-1.5"
+                      >Project Details or Message *</label
+                    >
+                    <textarea
+                      id="contact-message"
+                      rows="4"
+                      required
+                      placeholder="Describe your dataset, research goals, project requirements, or opportunity..."
+                      class="glass-input w-full rounded-xl px-4 py-3 text-sm resize-none"
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99]"
+                  >
+                    <span>Send Message to Abduro</span>
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer
+          class="border-t border-white/[0.07] py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+        >
+          <div
+            class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="font-display font-bold text-white"
+                >Abduro Husen</span
+              >
+              <span>•</span>
+              <span>Statistics, Data Science & AI</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <p class="text-xs text-slate-500">
+                © <span id="footer-year">2026</span> Abduro Husen. All rights
+                reserved.
+              </p>
+              <button
+                onclick="openAdminGate()"
+                title="Owner Portal"
+                aria-label="Owner Portal"
+                class="p-1.5 rounded-lg text-slate-600 hover:text-slate-300 hover:bg-white/[0.05] transition flex items-center gap-1 text-[11px]"
+              >
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <div
+      id="project-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+    >
+      <div
+        class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-white/15 max-h-[90vh] overflow-y-auto relative"
+      >
+        <button
+          onclick="closeModal('project-modal')"
+          class="absolute top-5 right-5 p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 hover:text-white"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div id="project-modal-content"></div>
+      </div>
+    </div>
+
+    <div
+      id="cert-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+    >
+      <div
+        class="glass-card rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-white/15 relative"
+      >
+        <button
+          onclick="closeModal('cert-modal')"
+          class="absolute top-5 right-5 p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 hover:text-white"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div id="cert-modal-content"></div>
+      </div>
+    </div>
+
+    <div
+      id="review-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+    >
+      <div
+        class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-white/15 relative"
+      >
+        <button
+          onclick="closeModal('review-modal')"
+          class="absolute top-5 right-5 p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 hover:text-white"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <h3 class="font-display font-bold text-2xl text-white">
+          Submit a Client Review
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Your feedback helps build Abduro's professional portfolio. Reviews
+          appear after approval.
+        </p>
+
+        <form id="visitor-review-form" class="space-y-4 mt-5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1"
+              >Your Name *</label
+            >
+            <input
+              type="text"
+              id="rev-name"
+              required
+              placeholder="e.g. Dawit Tadesse"
+              class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1"
+              >Your Role / Organization *</label
+            >
+            <input
+              type="text"
+              id="rev-role"
+              required
+              placeholder="e.g. Research Lead / Startup Founder"
+              class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1"
+              >Rating</label
+            >
+            <select
+              id="rev-rating"
+              class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+            >
+              <option value="5">★★★★★ (5.0 — Exceptional)</option>
+              <option value="4">★★★★☆ (4.0 — Great)</option>
+              <option value="3">★★★☆☆ (3.0 — Good)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1"
+              >Review Comment *</label
+            >
+            <textarea
+              id="rev-text"
+              rows="3"
+              required
+              placeholder="Share your experience working with Abduro Husen..."
+              class="glass-input w-full rounded-xl px-4 py-2.5 text-sm resize-none"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-semibold text-sm shadow-lg"
+          >
+            Submit Review
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="cv-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    >
+      <div
+        class="glass-card rounded-3xl max-w-3xl w-full p-6 sm:p-8 border border-white/15 max-h-[90vh] overflow-y-auto relative"
+      >
+        <div
+          class="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-white/10"
+        >
+          <span class="font-mono text-xs uppercase tracking-wider text-sky-400"
+            >Curriculum Vitae Preview</span
+          >
+          <div class="flex items-center gap-2">
+            <button
+              onclick="window.print()"
+              class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 transition"
+            >
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Print / Save PDF</span>
+            </button>
+            <button
+              onclick="closeModal('cv-modal')"
+              class="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 hover:text-white"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div id="cv-printable-area" class="space-y-6"></div>
+      </div>
+    </div>
+
+    <div
+      id="admin-login-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    >
+      <div
+        class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-white/15 relative"
+      >
+        <button
+          onclick="closeModal('admin-login-modal')"
+          class="absolute top-5 right-5 p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div
+          class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4"
+        >
+          <i data-lucide="shield" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display font-bold text-2xl text-white">
+          Owner Workspace
+        </h3>
+        <p class="text-sm text-slate-400 mt-1">
+          Authenticate with your security PIN to manage portfolio content and
+          client inquiries.
+        </p>
+
+        <form id="admin-login-form" class="space-y-4 mt-5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5"
+              >Security PIN</label
+            >
+            <input
+              type="password"
+              id="admin-pin-input"
+              required
+              placeholder="••••"
+              class="glass-input w-full rounded-xl px-4 py-3 text-center font-mono text-lg tracking-[0.5em]"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-semibold text-sm shadow-lg"
+          >
+            Unlock Workspace
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="admin-preview-bar" class="fixed bottom-5 left-5 z-50 hidden">
+      <button
+        onclick="switchToAdminView()"
+        class="glass-card px-4 py-2.5 rounded-full border border-indigo-500/40 bg-indigo-950/90 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 hover:bg-indigo-900 transition"
+      >
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Return to Owner Workspace</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-sky-400"></i>
+      </button>
+    </div>
+
+    <div
+      id="admin-dashboard-overlay"
+      class="hidden min-h-screen relative z-20 bg-obsidian"
+    >
+      <div
+        class="sticky top-0 z-30 glass-nav px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20"
+          >
+            <i data-lucide="sliders" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-lg text-white leading-none">
+              Portfolio Content Studio
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Owner Workspace • Changes sync immediately to your portfolio
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            onclick="exportDataJSON()"
+            class="px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-medium text-slate-300 flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="download" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Export Backup</span>
+          </button>
+          <label
+            class="cursor-pointer px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-medium text-slate-300 flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="upload" class="w-3.5 h-3.5 text-indigo-400"></i>
+            <span>Import JSON</span>
+            <input
+              type="file"
+              accept=".json"
+              onchange="importDataJSON(event)"
+              class="hidden"
+            />
+          </label>
+          <button
+            onclick="resetToDefaults()"
+            class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-xs font-medium text-rose-300 flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset</span>
+          </button>
+          <button
+            onclick="switchToPublicPreview()"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-lg shadow-indigo-600/20 transition"
+          >
+            <i data-lucide="eye" class="w-4 h-4"></i>
+            <span>View Public Site</span>
+          </button>
+          <button
+            onclick="logoutAdmin()"
+            class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-rose-500/20 hover:text-rose-200 border border-white/[0.08] text-xs sm:text-sm font-medium text-slate-300 flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8">
+        <div
+          class="flex flex-wrap gap-2 mb-8 bg-white/[0.03] border border-white/[0.08] p-2 rounded-2xl"
+        >
+          <button
+            onclick="switchAdminTab('profile')"
+            data-tab="profile"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white flex items-center gap-2 transition"
+          >
+            <i data-lucide="user-cog" class="w-4 h-4"></i> Profile & Identity
+          </button>
+          <button
+            onclick="switchAdminTab('projects')"
+            data-tab="projects"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white flex items-center gap-2 transition"
+          >
+            <i data-lucide="folder-kanban" class="w-4 h-4"></i> Projects (<span
+              id="admin-count-projects"
+              >0</span
+            >)
+          </button>
+          <button
+            onclick="switchAdminTab('skills')"
+            data-tab="skills"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white flex items-center gap-2 transition"
+          >
+            <i data-lucide="cpu" class="w-4 h-4"></i> Skills & Services
+          </button>
+          <button
+            onclick="switchAdminTab('achievements')"
+            data-tab="achievements"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white flex items-center gap-2 transition"
+          >
+            <i data-lucide="award" class="w-4 h-4"></i> Certificates (<span
+              id="admin-count-certs"
+              >0</span
+            >)
+          </button>
+          <button
+            onclick="switchAdminTab('reviews')"
+            data-tab="reviews"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white flex items-center gap-2 transition"
+          >
+            <i data-lucide="star" class="w-4 h-4"></i> Reviews (<span
+              id="admin-count-reviews"
+              >0</span
+            >)
+          </button>
+          <button
+            onclick="switchAdminTab('messages')"
+            data-tab="messages"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white flex items-center gap-2 transition"
+          >
+            <i data-lucide="inbox" class="w-4 h-4"></i> Inbox Messages (<span
+              id="admin-count-messages"
+              >0</span
+            >)
+          </button>
+        </div>
+
+        <div id="admin-panel-profile" class="admin-panel space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl text-white mb-6">
+              Edit Personal Identity & Hero Details
+            </h3>
+            <form id="admin-profile-form" class="space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5"
+                    >Full Name</label
+                  >
+                  <input
+                    type="text"
+                    id="edit-name"
+                    class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5"
+                    >Availability Status Pill</label
+                  >
+                  <input
+                    type="text"
+                    id="edit-status"
+                    class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5"
+                    >Hero Headline</label
+                  >
+                  <input
+                    type="text"
+                    id="edit-headline"
+                    class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5"
+                    >Contact Email</label
+                  >
+                  <input
+                    type="email"
+                    id="edit-email"
+                    class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5"
+                    >Location</label
+                  >
+                  <input
+                    type="text"
+                    id="edit-location"
+                    class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5"
+                    >University Degree</label
+                  >
+                  <input
+                    type="text"
+                    id="edit-degree"
+                    class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5"
+                    >University / Department</label
+                  >
+                  <input
+                    type="text"
+                    id="edit-school"
+                    class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div
+                class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] space-y-3"
+              >
+                <label
+                  class="block text-xs font-semibold uppercase tracking-wider text-sky-400"
+                  >Profile Photo (Upload Image or Paste URL)</label
+                >
+                <div class="flex flex-col sm:flex-row gap-3 items-center">
+                  <input
+                    type="file"
+                    id="edit-photo-file"
+                    accept="image/*"
+                    class="text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer"
+                  />
+                  <span class="text-xs text-slate-500">OR</span>
+                  <input
+                    type="url"
+                    id="edit-photo-url"
+                    placeholder="https://example.com/my-photo.jpg"
+                    class="glass-input flex-1 w-full rounded-xl px-4 py-2 text-xs"
+                  />
+                  <button
+                    type="button"
+                    onclick="clearProfilePhoto()"
+                    class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs text-slate-300"
+                  >
+                    Use Stylized Avatar
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5"
+                  >Hero Short Introduction</label
+                >
+                <textarea
+                  id="edit-hero-bio"
+                  rows="3"
+                  class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+                ></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5"
+                  >Detailed About Me Bio (Separate paragraphs with a blank
+                  line)</label
+                >
+                <textarea
+                  id="edit-about-bio"
+                  rows="5"
+                  class="glass-input w-full rounded-xl px-4 py-2.5 text-sm"
+                ></textarea>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1"
+                    >Projects Metric</label
+                  >
+                  <input
+                    type="text"
+                    id="edit-m-projects"
+                    class="glass-input w-full rounded-xl px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1"
+                    >Models Metric</label
+                  >
+                  <input
+                    type="text"
+                    id="edit-m-models"
+                    class="glass-input w-full rounded-xl px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1"
+                    >Certs Metric</label
+                  >
+                  <input
+                    type="text"
+                    id="edit-m-certs"
+                    class="glass-input w-full rounded-xl px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1"
+                    >Owner PIN</label
+                  >
+                  <input
+                    type="text"
+                    id="edit-admin-pin"
+                    maxlength="8"
+                    class="glass-input w-full rounded-xl px-3 py-2 text-sm font-mono"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-semibold text-sm shadow-lg"
+              >
+                Save Identity Changes
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div id="admin-panel-projects" class="admin-panel hidden space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl text-white mb-4">
+              Add New Project
+            </h3>
+            <form
+              id="admin-add-project-form"
+              class="grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
+              <input
+                type="text"
+                id="new-proj-title"
+                required
+                placeholder="Project Title (e.g. Bayesian Demand Forecasting)"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <select
+                id="new-proj-category"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              >
+                <option value="Data Science & AI">Data Science & AI</option>
+                <option value="Statistics">Statistics</option>
+                <option value="Web Dev">Web Dev</option>
+              </select>
+              <input
+                type="text"
+                id="new-proj-metric"
+                required
+                placeholder="Highlight Metric (e.g. 96.2% R² Accuracy)"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <input
+                type="text"
+                id="new-proj-tags"
+                required
+                placeholder="Tech Stack comma-separated (Python, R, Scikit-Learn)"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <input
+                type="url"
+                id="new-proj-github"
+                placeholder="GitHub Repo URL (optional)"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <input
+                type="url"
+                id="new-proj-demo"
+                placeholder="Live Demo URL (optional)"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <textarea
+                id="new-proj-summary"
+                rows="2"
+                required
+                placeholder="Short card summary..."
+                class="glass-input md:col-span-2 rounded-xl px-4 py-2.5 text-sm"
+              ></textarea>
+              <textarea
+                id="new-proj-details"
+                rows="3"
+                required
+                placeholder="Full case study details, methodology & outcomes..."
+                class="glass-input md:col-span-2 rounded-xl px-4 py-2.5 text-sm"
+              ></textarea>
+              <div class="md:col-span-2">
+                <button
+                  type="submit"
+                  class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm"
+                >
+                  + Publish Project
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="font-display font-bold text-lg text-white mb-4">
+              Existing Projects
+            </h3>
+            <div id="admin-projects-list" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <div id="admin-panel-skills" class="admin-panel hidden space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl text-white mb-4">
+              Add Technical or Professional Skill
+            </h3>
+            <form
+              id="admin-add-skill-form"
+              class="grid grid-cols-1 sm:grid-cols-4 gap-4"
+            >
+              <select
+                id="new-skill-cat"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              >
+                <option value="Statistical & Mathematical Sciences">
+                  Statistical & Mathematical Sciences
+                </option>
+                <option value="Data Science & Artificial Intelligence">
+                  Data Science & Artificial Intelligence
+                </option>
+                <option value="Programming & Software Engineering">
+                  Programming & Software Engineering
+                </option>
+                <option value="Professional & Research Competencies">
+                  Professional & Research Competencies
+                </option>
+              </select>
+              <input
+                type="text"
+                id="new-skill-name"
+                required
+                placeholder="Skill Name (e.g. PyTorch)"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <input
+                type="number"
+                id="new-skill-level"
+                min="50"
+                max="100"
+                value="88"
+                required
+                placeholder="Proficiency %"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm"
+              >
+                + Add Skill
+              </button>
+            </form>
+          </div>
+
+          <div
+            id="admin-skills-list"
+            class="grid grid-cols-1 md:grid-cols-2 gap-6"
+          ></div>
+        </div>
+
+        <div id="admin-panel-achievements" class="admin-panel hidden space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl text-white mb-4">
+              Add Certificate or Achievement
+            </h3>
+            <form
+              id="admin-add-cert-form"
+              class="grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
+              <input
+                type="text"
+                id="new-cert-title"
+                required
+                placeholder="Certificate / Achievement Title"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <input
+                type="text"
+                id="new-cert-issuer"
+                required
+                placeholder="Issuing Organization (e.g. Coursera / University)"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <input
+                type="text"
+                id="new-cert-date"
+                required
+                placeholder="Date / Year (e.g. Oct 2025)"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <input
+                type="text"
+                id="new-cert-id"
+                placeholder="Credential ID (e.g. CERT-8921-AH)"
+                class="glass-input rounded-xl px-4 py-2.5 text-sm"
+              />
+              <textarea
+                id="new-cert-desc"
+                rows="2"
+                required
+                placeholder="Description of skills verified or honor achieved..."
+                class="glass-input md:col-span-2 rounded-xl px-4 py-2.5 text-sm"
+              ></textarea>
+              <div class="md:col-span-2">
+                <button
+                  type="submit"
+                  class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm"
+                >
+                  + Add Credential
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div
+            id="admin-certs-list"
+            class="grid grid-cols-1 md:grid-cols-2 gap-4"
+          ></div>
+        </div>
+
+        <div id="admin-panel-reviews" class="admin-panel hidden space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl text-white mb-2">
+              Manage Client Ratings & Reviews
+            </h3>
+            <p class="text-xs text-slate-400 mb-6">
+              Approve pending visitor reviews to publish them live on your
+              portfolio, or remove unwanted entries.
+            </p>
+            <div id="admin-reviews-list" class="space-y-4"></div>
+          </div>
+        </div>
+
+        <div id="admin-panel-messages" class="admin-panel hidden space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl text-white mb-2">
+              Visitor Inquiries & Client Messages
+            </h3>
+            <p class="text-xs text-slate-400 mb-6">
+              Messages submitted through your portfolio contact form appear
+              here.
+            </p>
+            <div id="admin-messages-list" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      if (typeof window.openReviewModal !== "function") {
+        const DEFAULT_PORTFOLIO_DATA = {
+          adminPin: "1234",
+          profile: {
+            name: "Abduro Husen",
+            status: "Available for Freelance & Research Collaborations",
+            headline: "Statistics Student, Data Scientist & AI Developer",
+            heroBio:
+              "Bridging rigorous mathematical statistics with modern artificial intelligence and software engineering. I transform complex datasets into actionable insights, predictive models, and intelligent digital products.",
+            aboutBio: [
+              "I am Abduro Husen, a dedicated university student pursuing a degree in Statistics with an intensive focus on Computer Science, Data Science, Artificial Intelligence, and Software Engineering.",
+              "While many practitioners treat machine learning as a black box, my statistical training gives me a deep mathematical command over probability distributions, hypothesis testing, stochastic processes, and experimental design—allowing me to build models that are interpretable, reliable, and scientifically sound.",
+              "Beyond academic research, I love architecting clean web applications, automating analytical workflows in Python and R, and helping businesses and researchers turn raw, noisy data into clear strategic decisions.",
+            ],
+            email: "abduro.husen@gmail.com",
+            location:
+              "Nekemte, Oromia, Ethiopia (EAT / UTC+3) • Remote Worldwide",
+            degree: "B.Sc. in Statistics",
+            school: "University Department of Statistical Sciences",
+            photoUrl: "",
+            metrics: {
+              projects: "12+",
+              models: "25+",
+              certs: "8+",
+            },
+            socials: [
+              { name: "GitHub", url: "https://github.com", icon: "github" },
+              {
+                name: "LinkedIn",
+                url: "https://linkedin.com",
+                icon: "linkedin",
+              },
+              {
+                name: "Kaggle",
+                url: "https://kaggle.com",
+                icon: "bar-chart-2",
+              },
+              { name: "X / Twitter", url: "https://x.com", icon: "twitter" },
+              { name: "Telegram", url: "https://telegram.org", icon: "send" },
+            ],
+          },
+          skills: [
+            {
+              category: "Statistical & Mathematical Sciences",
+              icon: "sigma",
+              accent: "sky",
+              items: [
+                { name: "Probability & Mathematical Statistics", level: 94 },
+                { name: "Regression, GLM & Multivariate Analysis", level: 92 },
+                { name: "Time-Series Forecasting & Econometrics", level: 89 },
+                { name: "Hypothesis Testing & Experimental Design", level: 95 },
+              ],
+            },
+            {
+              category: "Data Science & Artificial Intelligence",
+              icon: "brain-circuit",
+              accent: "indigo",
+              items: [
+                { name: "Machine Learning (Scikit-Learn, XGBoost)", level: 91 },
+                {
+                  name: "Deep Learning & Neural Networks (PyTorch)",
+                  level: 84,
+                },
+                {
+                  name: "Exploratory Data Analysis & Feature Engineering",
+                  level: 95,
+                },
+                {
+                  name: "Interactive Data Visualization (Plotly, ggplot2)",
+                  level: 90,
+                },
+              ],
+            },
+            {
+              category: "Programming & Software Engineering",
+              icon: "code-2",
+              accent: "violet",
+              items: [
+                { name: "Python (Pandas, NumPy, SciPy, FastAPI)", level: 93 },
+                { name: "R Programming & RStudio / Quarto", level: 94 },
+                { name: "SQL & Relational Database Design", level: 88 },
+                {
+                  name: "Modern Web Stack (HTML5, CSS3, JS, Tailwind)",
+                  level: 87,
+                },
+              ],
+            },
+            {
+              category: "Professional & Research Competencies",
+              icon: "briefcase",
+              accent: "emerald",
+              items: [
+                {
+                  name: "Academic & Technical Report Writing (LaTeX)",
+                  level: 92,
+                },
+                { name: "Survey Design & Sampling Methodology", level: 93 },
+                {
+                  name: "Data Storytelling & Executive Presentation",
+                  level: 90,
+                },
+                {
+                  name: "Git Version Control & Reproducible Workflows",
+                  level: 88,
+                },
+              ],
+            },
+          ],
+          services: [
+            {
+              title: "Statistical Analysis & Research",
+              icon: "line-chart",
+              desc: "Rigorous hypothesis testing, survey sampling, regression modeling, ANOVA, and thesis/academic data consultation using R and Python.",
+              deliverables: [
+                "Clean Statistical Reports",
+                "P-Value & Effect Size Audits",
+                "Reproducible R/Python Scripts",
+              ],
+            },
+            {
+              title: "Data Science & BI Dashboards",
+              icon: "pie-chart",
+              desc: "End-to-end data cleaning, exploratory analysis, and interactive visual dashboards that uncover hidden trends and KPIs.",
+              deliverables: [
+                "Automated ETL Pipelines",
+                "Interactive Web Charts",
+                "Executive Insight Summaries",
+              ],
+            },
+            {
+              title: "Machine Learning & AI Solutions",
+              icon: "cpu",
+              desc: "Custom predictive classification, forecasting, anomaly detection, and NLP prototypes engineered for accuracy and interpretability.",
+              deliverables: [
+                "Trained Predictive Models",
+                "Cross-Validation Benchmarks",
+                "REST API Integration",
+              ],
+            },
+            {
+              title: "Modern Web & App Development",
+              icon: "layout-template",
+              desc: "Responsive, high-performance portfolios, analytical web tools, and sleek user interfaces built with modern web standards.",
+              deliverables: [
+                "Mobile-First Responsive UI",
+                "Fast Client-Side Apps",
+                "SEO & Performance Tuned",
+              ],
+            },
+          ],
+          projects: [
+            {
+              id: "proj-1",
+              title: "Predictive Health & Disease Risk Modeling",
+              category: "Data Science & AI",
+              metric: "94.8% ROC-AUC",
+              summary:
+                "A gradient-boosted machine learning and logistic regression framework for early clinical risk stratification with SHAP explainability.",
+              details:
+                "Engineered a complete diagnostic modeling pipeline comparing Penalized Logistic Regression, Random Forests, and XGBoost on clinical patient records. Applied SMOTE class balancing, stratified 10-fold cross-validation, and SHAP feature attribution so medical researchers can inspect exact risk drivers.",
+              tags: ["Python", "Scikit-Learn", "XGBoost", "SHAP", "Pandas"],
+              github: "https://github.com",
+              demo: "#projects",
+            },
+            {
+              id: "proj-2",
+              title: "Macroeconomic & Commodity Time-Series Forecaster",
+              category: "Statistics",
+              metric: "MAPE < 3.4%",
+              summary:
+                "SARIMA, Exponential Smoothing, and Prophet econometric forecasting engine analyzing regional agricultural price volatility.",
+              details:
+                "Conducted stationarity testing (Augmented Dickey-Fuller), seasonal decomposition, and residual autocorrelation diagnostics in R and Python to model multi-year commodity price indices with 95% confidence intervals.",
+              tags: ["R", "SARIMA", "Econometrics", "Time-Series", "ggplot2"],
+              github: "https://github.com",
+              demo: "#projects",
+            },
+            {
+              id: "proj-3",
+              title: "StatLab Interactive Distribution & Hypothesis Explorer",
+              category: "Web Dev",
+              metric: "15+ Distributions",
+              summary:
+                "Browser-based interactive statistical simulator allowing university students to visualize PDFs, CDFs, p-values, and Central Limit Theorem convergence.",
+              details:
+                "Built a zero-latency educational web laboratory using JavaScript and HTML5 Canvas to dynamically render Normal, Student-t, Chi-Square, and F distributions with real-time critical region shading.",
+              tags: [
+                "JavaScript",
+                "Tailwind CSS",
+                "HTML5 Canvas",
+                "Statistics",
+              ],
+              github: "https://github.com",
+              demo: "#projects",
+            },
+            {
+              id: "proj-4",
+              title: "Customer Churn & Survival Analysis Engine",
+              category: "Data Science & AI",
+              metric: "+22% Retention Lift",
+              summary:
+                "Kaplan-Meier survival curves and Cox Proportional Hazards modeling combined with Random Forest classification to predict user churn.",
+              details:
+                "Merged classical survival statistics with ensemble machine learning to estimate not only whether a customer will churn, but the expected time-to-churn—enabling targeted retention interventions.",
+              tags: ["Python", "Lifelines", "SQL", "Survival Analysis"],
+              github: "https://github.com",
+              demo: "#projects",
+            },
+          ],
+          achievements: [
+            {
+              id: "cert-1",
+              title: "Data Science & Machine Learning Specialization",
+              issuer: "Coursera / DeepLearning.AI",
+              date: "2025",
+              credentialId: "DLAI-8841-AH",
+              desc: "Mastered supervised learning, neural networks, regularization, decision trees, and statistical model evaluation.",
+            },
+            {
+              id: "cert-2",
+              title: "Statistical Computing & Data Analysis with R",
+              issuer: "Johns Hopkins Data Science Track",
+              date: "2025",
+              credentialId: "JHU-R-4920",
+              desc: "Advanced proficiency in tidyverse data wrangling, statistical inference, regression modeling, and reproducible R Markdown reporting.",
+            },
+            {
+              id: "cert-3",
+              title: "Dean’s Academic Honor List — Statistics",
+              issuer: "University Faculty of Natural & Computational Sciences",
+              date: "2024 — 2025",
+              credentialId: "UNIV-HONOR-01",
+              desc: "Recognized for top academic distinction in Mathematical Statistics, Linear Algebra, and Probability Theory.",
+            },
+            {
+              id: "cert-4",
+              title: "SQL & Relational Databases for Data Science",
+              issuer: "IBM Skills Network",
+              date: "2024",
+              credentialId: "IBM-SQL-7732",
+              desc: "Designed normalized schemas, analytical window functions, and Python-SQL analytical pipelines.",
+            },
+            {
+              id: "cert-5",
+              title: "University Data & AI Hackathon Finalist",
+              issuer: "Tech & Innovation Club",
+              date: "2025",
+              credentialId: "HACK-FIN-2025",
+              desc: "Built an automated crop-yield statistical prediction dashboard within 36 hours, placing among top student teams.",
+            },
+            {
+              id: "cert-6",
+              title: "Responsive Web Design & Modern JavaScript",
+              issuer: "freeCodeCamp",
+              date: "2024",
+              credentialId: "FCC-JS-9104",
+              desc: "Certified in semantic HTML5, modern CSS architecture, ES6+ JavaScript, and interactive UI engineering.",
+            },
+          ],
+          reviews: [
+            {
+              id: "rev-1",
+              name: "Dr. Dawit Tadesse",
+              role: "Senior Research Fellow",
+              rating: 5,
+              text: "Abduro brought exceptional statistical clarity to our longitudinal survey dataset. His R scripts and regression diagnostics were publication-ready ahead of schedule.",
+              approved: true,
+              date: "2026-08-14",
+            },
+            {
+              id: "rev-2",
+              name: "Hanna Mekonnen",
+              role: "Product Manager, FinTech Startup",
+              rating: 5,
+              text: "Working with Abduro was effortless. He translated messy transaction logs into an intuitive predictive dashboard that immediately improved our customer retention strategy.",
+              approved: true,
+              date: "2026-09-22",
+            },
+            {
+              id: "rev-3",
+              name: "Samuel Bekele",
+              role: "Graduate Researcher",
+              rating: 5,
+              text: "Not only does Abduro understand deep statistical theory, he also codes clean, modern web interfaces. Highly recommended for any data science or web project.",
+              approved: true,
+              date: "2026-10-11",
+            },
+          ],
+          messages: [
+            {
+              id: "msg-1",
+              name: "Dr. Meron Alemu",
+              email: "meron.alemu@research-org.et",
+              service: "Statistical Analysis & Research",
+              budget: "3 Weeks",
+              message:
+                "Hello Abduro, we reviewed your portfolio and would love to discuss statistical modeling support for an upcoming public health dataset.",
+              date: "2026-11-26 14:20",
+              read: false,
+            },
+          ],
+        };
+
+        const STORAGE_KEY = "abduro_husen_portfolio_v1";
+        let portfolioData = (() => {
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) return JSON.parse(saved);
+          } catch (err) {}
+          return JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO_DATA));
+        })();
+        let currentProjectFilter = "All";
+        let isAdminAuthenticated = false;
+
+        function savePortfolioData() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
+          } catch (err) {
+            showToast(
+              "Storage quota exceeded (try a smaller profile photo).",
+              "error",
+            );
+          }
+          renderAll();
+        }
+
+        function showToast(message, type = "success") {
+          const container = document.getElementById("toast-container");
+          const toast = document.createElement("div");
+          const colors =
+            type === "error"
+              ? "border-rose-500/40 bg-rose-950/90 text-rose-100"
+              : type === "info"
+                ? "border-sky-500/40 bg-slate-900/95 text-sky-100"
+                : "border-emerald-500/40 bg-slate-900/95 text-emerald-100";
+
+          const iconName =
+            type === "error"
+              ? "alert-circle"
+              : type === "info"
+                ? "info"
+                : "check-circle-2";
+
+          toast.className = `pointer-events-auto glass-card border ${colors} rounded-2xl px-4 py-3.5 shadow-2xl flex items-center gap-3 transform transition-all duration-300 translate-y-2 opacity-0`;
+          toast.innerHTML = `
+          <i data-lucide="${iconName}" class="w-5 h-5 shrink-0"></i>
+          <p class="text-xs sm:text-sm font-medium leading-snug">${escapeHTML(message)}</p>
+        `;
+          container.appendChild(toast);
+          if (window.lucide) lucide.createIcons();
+
+          requestAnimationFrame(() => {
+            toast.classList.remove("translate-y-2", "opacity-0");
+          });
+
+          setTimeout(() => {
+            toast.classList.add("opacity-0", "translate-y-2");
+            setTimeout(() => toast.remove(), 300);
+          }, 3600);
+        }
+
+        function escapeHTML(str) {
+          if (!str) return "";
+          return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+        }
+
+        function renderAll() {
+          const p = portfolioData.profile;
+          document.getElementById("nav-brand-name").textContent = p.name;
+          document.getElementById("hero-name").textContent = p.name;
+          document.getElementById("hero-status-text").textContent = p.status;
+          document.getElementById("hero-headline").innerHTML = escapeHTML(
+            p.headline,
+          ).replace(
+            /(Data Scientist|Statistics|AI Developer)/g,
+            '<span class="text-gradient-accent">$1</span>',
+          );
+          document.getElementById("hero-bio").textContent = p.heroBio;
+          document.getElementById("hero-location-tag").innerHTML =
+            `<i data-lucide="map-pin" class="w-3 h-3 text-sky-400"></i> ${escapeHTML(p.location.split("•")[0].trim())}`;
+
+          const imgEl = document.getElementById("hero-profile-img");
+          const svgEl = document.getElementById("hero-default-avatar");
+          if (p.photoUrl && p.photoUrl.trim() !== "") {
+            imgEl.src = p.photoUrl;
+            imgEl.classList.remove("hidden");
+            svgEl.classList.add("hidden");
+            imgEl.onerror = () => {
+              imgEl.classList.add("hidden");
+              svgEl.classList.remove("hidden");
+            };
+          } else {
+            imgEl.classList.add("hidden");
+            svgEl.classList.remove("hidden");
+          }
+
+          document.getElementById("about-detailed-bio").innerHTML = p.aboutBio
+            .map((para) => `<p>${escapeHTML(para)}</p>`)
+            .join("");
+          document.getElementById("edu-degree").textContent = p.degree;
+          document.getElementById("edu-school").textContent = p.school;
+          document.getElementById("contact-email-display").textContent =
+            p.email;
+          document.getElementById("contact-location-display").textContent =
+            p.location;
+          document.getElementById("metric-projects").textContent =
+            p.metrics.projects;
+          document.getElementById("metric-models").textContent =
+            p.metrics.models;
+          document.getElementById("metric-certs").textContent = p.metrics.certs;
+
+          const accentMap = {
+            sky: "from-sky-500 to-cyan-400 text-sky-400 bg-sky-500/15 border-sky-500/25",
+            indigo:
+              "from-indigo-500 to-blue-400 text-indigo-400 bg-indigo-500/15 border-indigo-500/25",
+            violet:
+              "from-violet-500 to-fuchsia-400 text-violet-400 bg-violet-500/15 border-violet-500/25",
+            emerald:
+              "from-emerald-500 to-teal-400 text-emerald-400 bg-emerald-500/15 border-emerald-500/25",
+          };
+          document.getElementById("skills-grid").innerHTML =
+            portfolioData.skills
+              .map((group) => {
+                const style = accentMap[group.accent] || accentMap.indigo;
+                const [gradClasses, textClass, bgClass, borderClass] =
+                  style.split(" ");
+                return `
+            <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl ${bgClass} border ${borderClass} flex items-center justify-center ${textClass}">
+                  <i data-lucide="${escapeHTML(group.icon)}" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white">${escapeHTML(group.category)}</h3>
+              </div>
+              <div class="space-y-4">
+                ${group.items
+                  .map(
+                    (skill) => `
+                  <div>
+                    <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                      <span class="font-medium text-slate-200">${escapeHTML(skill.name)}</span>
+                      <span class="font-mono text-xs text-slate-400">${skill.level}%</span>
+                    </div>
+                    <div class="h-2 w-full bg-white/[0.06] rounded-full overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r ${gradClasses}" style="width: ${skill.level}%"></div>
+                    </div>
+                  </div>
+                `,
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+              })
+              .join("");
+
+          document.getElementById("services-grid").innerHTML =
+            portfolioData.services
+              .map(
+                (srv, idx) => `
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between group">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-sky-500/20 border border-indigo-500/30 flex items-center justify-center text-sky-400 mb-5 group-hover:scale-110 transition-transform">
+                <i data-lucide="${escapeHTML(srv.icon)}" class="w-6 h-6"></i>
+              </div>
+              <span class="font-mono text-[11px] text-slate-500">0${idx + 1}</span>
+              <h3 class="font-display font-bold text-lg text-white mt-1">${escapeHTML(srv.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">${escapeHTML(srv.desc)}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/[0.07] space-y-2">
+              ${srv.deliverables
+                .map(
+                  (item) => `
+                <div class="flex items-center gap-2 text-xs text-slate-300">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+                  <span>${escapeHTML(item)}</span>
+                </div>
+              `,
+                )
+                .join("")}
+              <a href="#contact" onclick="preselectService('${escapeHTML(srv.title)}')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 hover:text-sky-300 pt-2 transition">
+                <span>Request Service</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        `,
+              )
+              .join("");
+
+          const filtered =
+            currentProjectFilter === "All"
+              ? portfolioData.projects
+              : portfolioData.projects.filter(
+                  (pr) => pr.category === currentProjectFilter,
+                );
+          document.getElementById("projects-grid").innerHTML =
+            filtered.length === 0
+              ? `<div class="col-span-full glass-card rounded-3xl p-10 text-center text-slate-400">No projects found in this category yet.</div>`
+              : filtered
+                  .map(
+                    (proj) => `
+            <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">
+                    ${escapeHTML(proj.category)}
+                  </span>
+                  <span class="font-mono text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg">
+                    ${escapeHTML(proj.metric)}
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-sky-300 transition-colors">
+                  ${escapeHTML(proj.title)}
+                </h3>
+                <p class="text-sm text-slate-300/90 mt-2.5 leading-relaxed">
+                  ${escapeHTML(proj.summary)}
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  ${proj.tags
+                    .map(
+                      (tag) => `
+                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.07] text-slate-300">
+                      ${escapeHTML(tag)}
+                    </span>
+                  `,
+                    )
+                    .join("")}
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
+                <button onclick="openProjectModal('${proj.id}')" class="text-xs sm:text-sm font-semibold text-sky-400 hover:text-white flex items-center gap-1.5 transition">
+                  <span>Read Case Study</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+                <div class="flex items-center gap-2">
+                  ${proj.github ? `<a href="${escapeHTML(proj.github)}" target="_blank" rel="noopener" title="Source Code" class="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] text-slate-300 hover:text-white transition"><i data-lucide="github" class="w-4 h-4"></i></a>` : ""}
+                  ${proj.demo ? `<a href="${escapeHTML(proj.demo)}" title="Live Preview" class="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] text-slate-300 hover:text-white transition"><i data-lucide="external-link" class="w-4 h-4"></i></a>` : ""}
+                </div>
+              </div>
+            </article>
+          `,
+                  )
+                  .join("");
+
+          document.getElementById("achievements-grid").innerHTML =
+            portfolioData.achievements
+              .map(
+                (cert) => `
+          <div onclick="openCertModal('${cert.id}')" class="glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <span class="font-mono text-xs text-slate-400 bg-white/[0.04] px-2.5 py-1 rounded-lg border border-white/[0.06]">
+                  ${escapeHTML(cert.date)}
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-sky-300 transition">
+                ${escapeHTML(cert.title)}
+              </h3>
+              <p class="text-xs font-medium text-indigo-300 mt-1">${escapeHTML(cert.issuer)}</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-3 line-clamp-2 leading-relaxed">
+                ${escapeHTML(cert.desc)}
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>ID: ${escapeHTML(cert.credentialId || "VERIFIED")}</span>
+              <span class="text-sky-400 group-hover:underline">Inspect →</span>
+            </div>
+          </div>
+        `,
+              )
+              .join("");
+
+          const approved = portfolioData.reviews.filter((r) => r.approved);
+          const avg = approved.length
+            ? (
+                approved.reduce((sum, r) => sum + Number(r.rating), 0) /
+                approved.length
+              ).toFixed(1)
+            : "5.0";
+          document.getElementById("avg-rating-display").textContent =
+            `${avg} / 5.0`;
+          document.getElementById("review-count-display").textContent =
+            `(${approved.length} Verified)`;
+          document.getElementById("metric-rating").textContent = `${avg}★`;
+          document.getElementById("reviews-grid").innerHTML = approved
+            .map((rev) => {
+              const stars = Array.from(
+                { length: 5 },
+                (_, i) =>
+                  `<i data-lucide="star" class="w-4 h-4 ${i < rev.rating ? "text-amber-400 fill-amber-400" : "text-slate-600"}"></i>`,
+              ).join("");
+              return `
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-1">${stars}</div>
+                  <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">Verified</span>
+                </div>
+                <p class="text-sm text-slate-200 leading-relaxed italic">"${escapeHTML(rev.text)}"</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center font-display font-bold text-white text-sm shrink-0">
+                  ${escapeHTML(rev.name.charAt(0).toUpperCase())}
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-white">${escapeHTML(rev.name)}</p>
+                  <p class="text-xs text-slate-400">${escapeHTML(rev.role)}</p>
+                </div>
+              </div>
+            </div>
+          `;
+            })
+            .join("");
+
+          document.getElementById("social-links-container").innerHTML =
+            p.socials
+              .map(
+                (soc) => `
+          <a href="${escapeHTML(soc.url)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-indigo-600/25 border border-white/[0.08] hover:border-indigo-500/40 text-xs sm:text-sm font-medium text-slate-200 hover:text-white flex items-center gap-2 transition">
+            <i data-lucide="${escapeHTML(soc.icon)}" class="w-4 h-4 text-sky-400"></i>
+            <span>${escapeHTML(soc.name)}</span>
+          </a>
+        `,
+              )
+              .join("");
+
+          updateAdminCounts();
+          if (isAdminAuthenticated) renderAdminLists();
+          if (window.lucide) lucide.createIcons();
+        }
+
+        window.openModal = function (id) {
+          const el = document.getElementById(id);
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+          if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeModal = function (id) {
+          const el = document.getElementById(id);
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        };
+
+        window.preselectService = function (title) {
+          const select = document.getElementById("contact-service");
+          for (const opt of select.options) {
+            if (
+              opt.value
+                .toLowerCase()
+                .includes(title.split(" ")[0].toLowerCase())
+            ) {
+              select.value = opt.value;
+              break;
+            }
+          }
+        };
+
+        window.openProjectModal = function (projId) {
+          const proj = portfolioData.projects.find((p) => p.id === projId);
+          if (!proj) return;
+          document.getElementById("project-modal-content").innerHTML = `
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">${escapeHTML(proj.category)}</span>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-3">${escapeHTML(proj.title)}</h3>
+          <p class="font-mono text-xs text-emerald-400 mt-1.5">Key Result: ${escapeHTML(proj.metric)}</p>
+          <div class="mt-5 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p class="font-medium text-white">${escapeHTML(proj.summary)}</p>
+            <p>${escapeHTML(proj.details)}</p>
+          </div>
+          <div class="mt-6">
+            <p class="text-xs font-mono uppercase text-slate-400 mb-2">Technologies & Methods</p>
+            <div class="flex flex-wrap gap-2">
+              ${proj.tags.map((t) => `<span class="font-mono text-xs px-3 py-1 rounded-lg bg-white/[0.06] border border-white/[0.1] text-sky-300">${escapeHTML(t)}</span>`).join("")}
+            </div>
+          </div>
+          <div class="mt-7 pt-5 border-t border-white/10 flex flex-wrap gap-3">
+            ${proj.github ? `<a href="${escapeHTML(proj.github)}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white text-xs sm:text-sm font-semibold flex items-center gap-2"><i data-lucide="github" class="w-4 h-4"></i> View Repository</a>` : ""}
+            <a href="#contact" onclick="closeModal('project-modal')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> Discuss Similar Project</a>
+          </div>
+        `;
+          openModal("project-modal");
+        };
+
+        window.openCertModal = function (certId) {
+          const cert = portfolioData.achievements.find((c) => c.id === certId);
+          if (!cert) return;
+          document.getElementById("cert-modal-content").innerHTML = `
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4">
+            <i data-lucide="award" class="w-7 h-7"></i>
+          </div>
+          <span class="font-mono text-xs text-sky-400">${escapeHTML(cert.date)} • Credential ID: ${escapeHTML(cert.credentialId || "VERIFIED")}</span>
+          <h3 class="font-display font-bold text-2xl text-white mt-1">${escapeHTML(cert.title)}</h3>
+          <p class="text-sm font-medium text-indigo-300 mt-1">Issued by ${escapeHTML(cert.issuer)}</p>
+          <p class="text-sm text-slate-300 mt-4 leading-relaxed">${escapeHTML(cert.desc)}</p>
+        `;
+          openModal("cert-modal");
+        };
+
+        window.openReviewModal = function () {
+          openModal("review-modal");
+        };
+
+        window.openCVModal = function () {
+          const p = portfolioData.profile;
+          document.getElementById("cv-printable-area").innerHTML = `
+          <div class="border-b border-white/15 pb-5">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">${escapeHTML(p.name)}</h2>
+            <p class="text-indigo-300 font-medium mt-1">${escapeHTML(p.headline)}</p>
+            <p class="text-xs text-slate-400 mt-2">${escapeHTML(p.email)} • ${escapeHTML(p.location)}</p>
+          </div>
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-2">Professional Summary</h4>
+            <p class="text-sm text-slate-300 leading-relaxed">${escapeHTML(p.heroBio)}</p>
+          </div>
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-2">Education</h4>
+            <p class="font-semibold text-white text-sm">${escapeHTML(p.degree)} — ${escapeHTML(p.school)}</p>
+          </div>
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-2">Core Technical Competencies</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+              ${portfolioData.skills
+                .map(
+                  (g) => `
+                <div>
+                  <strong class="text-white">${escapeHTML(g.category)}:</strong>
+                  <span>${g.items.map((i) => escapeHTML(i.name)).join(", ")}</span>
+                </div>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-2">Selected Projects</h4>
+            <ul class="space-y-2 text-xs text-slate-300">
+              ${portfolioData.projects
+                .map(
+                  (pr) => `
+                <li><strong class="text-white">${escapeHTML(pr.title)}</strong> (${escapeHTML(pr.metric)}): ${escapeHTML(pr.summary)}</li>
+              `,
+                )
+                .join("")}
+            </ul>
+          </div>
+        `;
+          openModal("cv-modal");
+        };
+
+        window.copyEmail = function () {
+          const email = portfolioData.profile.email;
+          const tempInput = document.createElement("input");
+          tempInput.value = email;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          showToast(`Copied ${email} to clipboard`, "info");
+        };
+
+        window.openAdminGate = function () {
+          if (isAdminAuthenticated) {
+            switchToAdminView();
+          } else {
+            document.getElementById("admin-pin-input").value = "";
+            openModal("admin-login-modal");
+            setTimeout(
+              () => document.getElementById("admin-pin-input").focus(),
+              100,
+            );
+          }
+        };
+
+        window.switchToAdminView = function () {
+          document
+            .getElementById("public-site-wrapper")
+            .classList.add("hidden");
+          document.getElementById("admin-preview-bar").classList.add("hidden");
+          document
+            .getElementById("admin-dashboard-overlay")
+            .classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "instant" });
+          populateAdminForms();
+          renderAdminLists();
+          if (window.lucide) lucide.createIcons();
+        };
+
+        window.switchToPublicPreview = function () {
+          document
+            .getElementById("admin-dashboard-overlay")
+            .classList.add("hidden");
+          document
+            .getElementById("public-site-wrapper")
+            .classList.remove("hidden");
+          if (isAdminAuthenticated) {
+            document
+              .getElementById("admin-preview-bar")
+              .classList.remove("hidden");
+          }
+          window.scrollTo({ top: 0, behavior: "instant" });
+          if (window.lucide) lucide.createIcons();
+        };
+
+        window.logoutAdmin = function () {
+          isAdminAuthenticated = false;
+          document
+            .getElementById("admin-dashboard-overlay")
+            .classList.add("hidden");
+          document.getElementById("admin-preview-bar").classList.add("hidden");
+          document
+            .getElementById("public-site-wrapper")
+            .classList.remove("hidden");
+          if (window.location.hash === "#admin") {
+            history.replaceState(
+              null,
+              "",
+              window.location.pathname + window.location.search,
+            );
+          }
+          showToast("Signed out of Owner Workspace.", "info");
+        };
+
+        window.switchAdminTab = function (tabName) {
+          document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+            btn.className =
+              btn.dataset.tab === tabName
+                ? "admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white flex items-center gap-2 transition"
+                : "admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white flex items-center gap-2 transition";
+          });
+          document
+            .querySelectorAll(".admin-panel")
+            .forEach((panel) => panel.classList.add("hidden"));
+          document
+            .getElementById(`admin-panel-${tabName}`)
+            .classList.remove("hidden");
+          if (window.lucide) lucide.createIcons();
+        };
+
+        function updateAdminCounts() {
+          const unreadMsgs = portfolioData.messages.filter(
+            (m) => !m.read,
+          ).length;
+          const pendingRevs = portfolioData.reviews.filter(
+            (r) => !r.approved,
+          ).length;
+          document.getElementById("admin-count-projects").textContent =
+            portfolioData.projects.length;
+          document.getElementById("admin-count-certs").textContent =
+            portfolioData.achievements.length;
+          document.getElementById("admin-count-reviews").textContent =
+            pendingRevs > 0
+              ? `${portfolioData.reviews.length} • ${pendingRevs} new`
+              : portfolioData.reviews.length;
+          document.getElementById("admin-count-messages").textContent =
+            unreadMsgs > 0
+              ? `${unreadMsgs} unread`
+              : portfolioData.messages.length;
+        }
+
+        function populateAdminForms() {
+          const p = portfolioData.profile;
+          document.getElementById("edit-name").value = p.name;
+          document.getElementById("edit-status").value = p.status;
+          document.getElementById("edit-headline").value = p.headline;
+          document.getElementById("edit-email").value = p.email;
+          document.getElementById("edit-location").value = p.location;
+          document.getElementById("edit-degree").value = p.degree;
+          document.getElementById("edit-school").value = p.school;
+          document.getElementById("edit-photo-url").value =
+            p.photoUrl.startsWith("data:") ? "" : p.photoUrl;
+          document.getElementById("edit-hero-bio").value = p.heroBio;
+          document.getElementById("edit-about-bio").value =
+            p.aboutBio.join("\n\n");
+          document.getElementById("edit-m-projects").value = p.metrics.projects;
+          document.getElementById("edit-m-models").value = p.metrics.models;
+          document.getElementById("edit-m-certs").value = p.metrics.certs;
+          document.getElementById("edit-admin-pin").value =
+            portfolioData.adminPin;
+        }
+
+        window.clearProfilePhoto = function () {
+          portfolioData.profile.photoUrl = "";
+          document.getElementById("edit-photo-url").value = "";
+          document.getElementById("edit-photo-file").value = "";
+          savePortfolioData();
+          showToast("Restored stylized tech portrait avatar.", "info");
+        };
+
+        window.deleteProject = function (id) {
+          portfolioData.projects = portfolioData.projects.filter(
+            (p) => p.id !== id,
+          );
+          savePortfolioData();
+          showToast("Project removed.", "info");
+        };
+
+        window.deleteSkill = function (catIndex, skillIndex) {
+          portfolioData.skills[catIndex].items.splice(skillIndex, 1);
+          savePortfolioData();
+          showToast("Skill removed.", "info");
+        };
+
+        window.deleteCert = function (id) {
+          portfolioData.achievements = portfolioData.achievements.filter(
+            (c) => c.id !== id,
+          );
+          savePortfolioData();
+          showToast("Credential deleted.", "info");
+        };
+
+        window.toggleApproveReview = function (id) {
+          const rev = portfolioData.reviews.find((r) => r.id === id);
+          if (rev) {
+            rev.approved = !rev.approved;
+            savePortfolioData();
+            showToast(
+              rev.approved
+                ? "Review published to public site!"
+                : "Review hidden from public site.",
+              "info",
+            );
+          }
+        };
+
+        window.deleteReview = function (id) {
+          portfolioData.reviews = portfolioData.reviews.filter(
+            (r) => r.id !== id,
+          );
+          savePortfolioData();
+          showToast("Review deleted.", "info");
+        };
+
+        window.markMessageRead = function (id) {
+          const msg = portfolioData.messages.find((m) => m.id === id);
+          if (msg) {
+            msg.read = true;
+            savePortfolioData();
+          }
+        };
+
+        window.deleteMessage = function (id) {
+          portfolioData.messages = portfolioData.messages.filter(
+            (m) => m.id !== id,
+          );
+          savePortfolioData();
+          showToast("Message deleted.", "info");
+        };
+
+        function renderAdminLists() {
+          document.getElementById("admin-projects-list").innerHTML =
+            portfolioData.projects
+              .map(
+                (p) => `
+          <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-white text-sm">${escapeHTML(p.title)}</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">${escapeHTML(p.category)}</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">${escapeHTML(p.metric)} • ${escapeHTML(p.tags.join(", "))}</p>
+            </div>
+            <button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-medium self-start sm:self-center">Delete</button>
+          </div>
+        `,
+              )
+              .join("") ||
+            `<p class="text-sm text-slate-400">No projects yet.</p>`;
+
+          document.getElementById("admin-skills-list").innerHTML =
+            portfolioData.skills
+              .map(
+                (grp, cIdx) => `
+          <div class="glass-card rounded-2xl p-5">
+            <h4 class="font-semibold text-white text-sm mb-3">${escapeHTML(grp.category)}</h4>
+            <div class="space-y-2">
+              ${grp.items
+                .map(
+                  (sk, sIdx) => `
+                <div class="flex items-center justify-between text-xs bg-white/[0.03] px-3 py-2 rounded-xl">
+                  <span class="text-slate-200">${escapeHTML(sk.name)} <strong class="text-sky-400 font-mono">(${sk.level}%)</strong></span>
+                  <button onclick="deleteSkill(${cIdx}, ${sIdx})" class="text-rose-400 hover:text-rose-300">Remove</button>
+                </div>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+        `,
+              )
+              .join("");
+
+          document.getElementById("admin-certs-list").innerHTML =
+            portfolioData.achievements
+              .map(
+                (c) => `
+          <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-start justify-between gap-3">
+            <div>
+              <p class="font-semibold text-white text-sm">${escapeHTML(c.title)}</p>
+              <p class="text-xs text-indigo-300">${escapeHTML(c.issuer)} • ${escapeHTML(c.date)}</p>
+            </div>
+            <button onclick="deleteCert('${c.id}')" class="px-3 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs">Delete</button>
+          </div>
+        `,
+              )
+              .join("");
+
+          document.getElementById("admin-reviews-list").innerHTML =
+            portfolioData.reviews
+              .map(
+                (r) => `
+          <div class="p-4 rounded-2xl bg-white/[0.03] border ${r.approved ? "border-white/[0.08]" : "border-amber-500/40"} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-white text-sm">${escapeHTML(r.name)}</span>
+                <span class="text-xs text-slate-400">(${escapeHTML(r.role)})</span>
+                <span class="text-amber-400 text-xs font-mono">${"★".repeat(r.rating)}</span>
+                ${!r.approved ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono">Pending Approval</span>' : '<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-mono">Live</span>'}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300">"${escapeHTML(r.text)}"</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="toggleApproveReview('${r.id}')" class="px-3 py-1.5 rounded-xl ${r.approved ? "bg-white/[0.07] text-slate-300" : "bg-emerald-600 text-white"} text-xs font-semibold">
+                ${r.approved ? "Unpublish" : "Approve"}
+              </button>
+              <button onclick="deleteReview('${r.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-medium">Delete</button>
+            </div>
+          </div>
+        `,
+              )
+              .join("") ||
+            `<p class="text-sm text-slate-400">No reviews yet.</p>`;
+
+          document.getElementById("admin-messages-list").innerHTML =
+            portfolioData.messages
+              .map(
+                (m) => `
+          <div onclick="markMessageRead('${m.id}')" class="p-5 rounded-2xl bg-white/[0.03] border ${m.read ? "border-white/[0.08]" : "border-sky-500/45 bg-sky-950/15"} space-y-2.5 cursor-pointer">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${!m.read ? '<span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>' : ""}
+                <span class="font-semibold text-white text-sm">${escapeHTML(m.name)}</span>
+                <span class="text-xs text-sky-300 font-mono">&lt;${escapeHTML(m.email)}&gt;</span>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">${escapeHTML(m.date)}</span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+              <span class="px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300">${escapeHTML(m.service)}</span>
+              <span class="px-2.5 py-0.5 rounded bg-white/[0.06] text-slate-300">Timeline/Budget: ${escapeHTML(m.budget)}</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed pt-1">${escapeHTML(m.message)}</p>
+            <div class="pt-2 flex justify-end">
+              <button onclick="event.stopPropagation(); deleteMessage('${m.id}')" class="text-xs text-rose-400 hover:text-rose-300">Delete Message</button>
+            </div>
+          </div>
+        `,
+              )
+              .join("") ||
+            `<p class="text-sm text-slate-400">Your inbox is empty.</p>`;
+        }
+
+        window.exportDataJSON = function () {
+          const dataStr =
+            "data:text/json;charset=utf-8," +
+            encodeURIComponent(JSON.stringify(portfolioData, null, 2));
+          const dlAnchor = document.createElement("a");
+          dlAnchor.setAttribute("href", dataStr);
+          dlAnchor.setAttribute(
+            "download",
+            "abduro-husen-portfolio-backup.json",
+          );
+          document.body.appendChild(dlAnchor);
+          dlAnchor.click();
+          dlAnchor.remove();
+          showToast("Portfolio JSON backup exported!", "success");
+        };
+
+        window.importDataJSON = function (event) {
+          const file = event.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            try {
+              const parsed = JSON.parse(e.target.result);
+              if (parsed && parsed.profile && Array.isArray(parsed.projects)) {
+                portfolioData = parsed;
+                savePortfolioData();
+                populateAdminForms();
+                showToast("Portfolio data imported successfully!", "success");
+              } else {
+                showToast("Invalid portfolio backup JSON format.", "error");
+              }
+            } catch (err) {
+              showToast("Could not parse JSON file.", "error");
+            }
+          };
+          reader.readAsText(file);
+        };
+
+        window.resetToDefaults = function () {
+          portfolioData = JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO_DATA));
+          savePortfolioData();
+          populateAdminForms();
+          showToast("Reset portfolio content to default template.", "info");
+        };
+
+        document
+          .getElementById("visitor-review-form")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            portfolioData.reviews.unshift({
+              id: "rev-" + Date.now(),
+              name: document.getElementById("rev-name").value.trim(),
+              role: document.getElementById("rev-role").value.trim(),
+              rating: Number(document.getElementById("rev-rating").value),
+              text: document.getElementById("rev-text").value.trim(),
+              approved: false,
+              date: new Date().toISOString().split("T")[0],
+            });
+            savePortfolioData();
+            this.reset();
+            closeModal("review-modal");
+            showToast(
+              "Thank you! Your review has been submitted for approval.",
+              "success",
+            );
+          });
+
+        document
+          .getElementById("contact-form")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            portfolioData.messages.unshift({
+              id: "msg-" + Date.now(),
+              name: document.getElementById("contact-name").value.trim(),
+              email: document.getElementById("contact-email").value.trim(),
+              service: document.getElementById("contact-service").value,
+              budget:
+                document.getElementById("contact-budget").value.trim() ||
+                "Not specified",
+              message: document.getElementById("contact-message").value.trim(),
+              date: new Date().toLocaleString(),
+              read: false,
+            });
+            savePortfolioData();
+            this.reset();
+            showToast(
+              "Message sent successfully! Abduro will respond soon.",
+              "success",
+            );
+          });
+
+        document
+          .getElementById("admin-login-form")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            const pin = document.getElementById("admin-pin-input").value.trim();
+            if (pin === String(portfolioData.adminPin)) {
+              isAdminAuthenticated = true;
+              closeModal("admin-login-modal");
+              switchToAdminView();
+              showToast("Welcome back to your Owner Workspace.", "success");
+            } else {
+              showToast("Invalid Security PIN. Please try again.", "error");
+            }
+          });
+
+        document
+          .getElementById("edit-photo-file")
+          .addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+              portfolioData.profile.photoUrl = evt.target.result;
+              savePortfolioData();
+              showToast("Profile photo uploaded!", "success");
+            };
+            reader.readAsDataURL(file);
+          });
+
+        document
+          .getElementById("admin-profile-form")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            const p = portfolioData.profile;
+            p.name = document.getElementById("edit-name").value.trim();
+            p.status = document.getElementById("edit-status").value.trim();
+            p.headline = document.getElementById("edit-headline").value.trim();
+            p.email = document.getElementById("edit-email").value.trim();
+            p.location = document.getElementById("edit-location").value.trim();
+            p.degree = document.getElementById("edit-degree").value.trim();
+            p.school = document.getElementById("edit-school").value.trim();
+            const urlInput = document
+              .getElementById("edit-photo-url")
+              .value.trim();
+            if (urlInput) p.photoUrl = urlInput;
+            p.heroBio = document.getElementById("edit-hero-bio").value.trim();
+            p.aboutBio = document
+              .getElementById("edit-about-bio")
+              .value.split(/\n\s*\n/)
+              .map((s) => s.trim())
+              .filter(Boolean);
+            p.metrics.projects = document
+              .getElementById("edit-m-projects")
+              .value.trim();
+            p.metrics.models = document
+              .getElementById("edit-m-models")
+              .value.trim();
+            p.metrics.certs = document
+              .getElementById("edit-m-certs")
+              .value.trim();
+            const newPin = document
+              .getElementById("edit-admin-pin")
+              .value.trim();
+            if (newPin.length >= 4) portfolioData.adminPin = newPin;
+            savePortfolioData();
+            showToast(
+              "Profile & identity updated across your portfolio!",
+              "success",
+            );
+          });
+
+        document
+          .getElementById("admin-add-project-form")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            portfolioData.projects.unshift({
+              id: "proj-" + Date.now(),
+              title: document.getElementById("new-proj-title").value.trim(),
+              category: document.getElementById("new-proj-category").value,
+              metric: document.getElementById("new-proj-metric").value.trim(),
+              tags: document
+                .getElementById("new-proj-tags")
+                .value.split(",")
+                .map((t) => t.trim())
+                .filter(Boolean),
+              github: document.getElementById("new-proj-github").value.trim(),
+              demo: document.getElementById("new-proj-demo").value.trim(),
+              summary: document.getElementById("new-proj-summary").value.trim(),
+              details: document.getElementById("new-proj-details").value.trim(),
+            });
+            savePortfolioData();
+            this.reset();
+            showToast("New project added to portfolio!", "success");
+          });
+
+        document
+          .getElementById("admin-add-skill-form")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            const catName = document.getElementById("new-skill-cat").value;
+            const skillName = document
+              .getElementById("new-skill-name")
+              .value.trim();
+            const level = Math.min(
+              100,
+              Math.max(
+                50,
+                Number(document.getElementById("new-skill-level").value),
+              ),
+            );
+            const group = portfolioData.skills.find(
+              (g) => g.category === catName,
+            );
+            if (group) {
+              group.items.push({ name: skillName, level });
+              savePortfolioData();
+              this.reset();
+              showToast(`Added "${skillName}" to ${catName}.`, "success");
+            }
+          });
+
+        document
+          .getElementById("admin-add-cert-form")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            portfolioData.achievements.unshift({
+              id: "cert-" + Date.now(),
+              title: document.getElementById("new-cert-title").value.trim(),
+              issuer: document.getElementById("new-cert-issuer").value.trim(),
+              date: document.getElementById("new-cert-date").value.trim(),
+              credentialId:
+                document.getElementById("new-cert-id").value.trim() ||
+                "VERIFIED",
+              desc: document.getElementById("new-cert-desc").value.trim(),
+            });
+            savePortfolioData();
+            this.reset();
+            showToast("Certificate / Achievement added!", "success");
+          });
+
+        document
+          .getElementById("mobile-menu-btn")
+          .addEventListener("click", () => {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+          });
+
+        document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            document.getElementById("mobile-menu").classList.add("hidden");
+          });
+        });
+
+        document.querySelectorAll(".project-filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".project-filter-btn").forEach((b) => {
+              b.className =
+                "project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition";
+            });
+            btn.className =
+              "project-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-md transition";
+            currentProjectFilter = btn.dataset.filter;
+            renderAll();
+          });
+        });
+
+        window.addEventListener("hashchange", () => {
+          if (window.location.hash === "#admin") openAdminGate();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (
+            (e.ctrlKey || e.metaKey) &&
+            e.shiftKey &&
+            e.key.toLowerCase() === "a"
+          ) {
+            e.preventDefault();
+            openAdminGate();
+          }
+        });
+
+        const roles = [
+          "Statistical Modeling",
+          "Machine Learning & AI",
+          "Exploratory Data Analysis",
+          "Predictive Analytics",
+          "Full-Stack Web Craft",
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById("typewriter-role");
+
+        function typeRoleEffect() {
+          const currentRole = roles[roleIndex];
+          if (!isDeleting) {
+            typewriterEl.textContent = currentRole.substring(0, charIndex + 1);
+            charIndex++;
+            if (charIndex === currentRole.length) {
+              isDeleting = true;
+              setTimeout(typeRoleEffect, 1800);
+              return;
+            }
+          } else {
+            typewriterEl.textContent = currentRole.substring(0, charIndex - 1);
+            charIndex--;
+            if (charIndex === 0) {
+              isDeleting = false;
+              roleIndex = (roleIndex + 1) % roles.length;
+            }
+          }
+          setTimeout(typeRoleEffect, isDeleting ? 45 : 85);
+        }
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) entry.target.classList.add("active");
+            });
+          },
+          { threshold: 0.1 },
+        );
+
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => revealObserver.observe(el));
+        document.getElementById("footer-year").textContent =
+          new Date().getFullYear();
+        renderAll();
+        setTimeout(typeRoleEffect, 600);
+        if (window.location.hash === "#admin") openAdminGate();
+      }
+    </script>
+  </body>
+</html>
